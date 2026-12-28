@@ -273,7 +273,15 @@
     // One count per browser tab session, so a refresh does not inflate it.
     var already = false;
     try { already = !!sessionStorage.getItem('counted'); } catch (e) {}
-    fetch('api/visits', { method: already ? 'GET' : 'POST' })
+    // A slow or blocked connection must not leave the piano waiting: give the
+    // shared count six seconds, then fall back to this browser's own count.
+    var opts = { method: already ? 'GET' : 'POST' };
+    if (window.AbortController) {
+      var stop = new AbortController();
+      opts.signal = stop.signal;
+      setTimeout(function () { stop.abort(); }, 6000);
+    }
+    fetch('api/visits', opts)
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) {
         try { sessionStorage.setItem('counted', '1'); } catch (e) {}
