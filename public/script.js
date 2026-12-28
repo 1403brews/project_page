@@ -78,24 +78,52 @@
   }
 
   /* ---------- Piano visit counter ----------
-     Two octaves, C4 to B5. Every visit adds the next note of Für Elise, so the
-     count is also a position in the tune. With serve.py running the count is
-     shared by everyone who opens the page; opened as a plain file it is kept
-     in this browser. */
+     Five octaves, C2 to B6. Every visit adds the next note of the main theme
+     of Für Elise, both hands, so the count is also a position in the piece.
+     Where the page is served with /api/visits the count is shared by everyone
+     who opens it; opened as a plain file it is kept in this browser. */
   var NAMES = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
   var BLACK = { 1: 1, 3: 1, 6: 1, 8: 1, 10: 1 };
-  var KEYS = 24;
-  // [key index from C4, length in beats]
-  var TUNE = [
-    [16, 1], [15, 1], [16, 1], [15, 1], [16, 1], [11, 1], [14, 1], [12, 1], [9, 2],
-    [0, 1], [4, 1], [9, 1], [11, 2],
-    [4, 1], [8, 1], [11, 1], [12, 2],
-    [4, 1], [16, 1], [15, 1], [16, 1], [15, 1], [16, 1], [11, 1], [14, 1], [12, 1], [9, 2],
-    [0, 1], [4, 1], [9, 1], [11, 2],
-    [4, 1], [12, 1], [11, 1], [9, 3]
-  ];
+  var LOW = 2;            // octave of the first key
+  var KEYS = 60;
+  var WHITES = 35;
+  var STEP = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+  function keyOf(name) {
+    var sharp = name.charAt(1) === '#';
+    return (parseInt(name.slice(sharp ? 2 : 1), 10) - LOW) * 12 + STEP[name.charAt(0)] + (sharp ? 1 : 0);
+  }
+  function label(i) { return NAMES[i % 12] + (LOW + Math.floor(i / 12)); }
+
+  // The score as [key, start, length], counted in sixteenth notes. Notes that
+  // sound together are listed melody first, so each still gets its own visit.
+  var TUNE = [];
+  function at(t, name, len) { TUNE.push([keyOf(name), t, len || 1]); }
+  function run(t, names) { names.split(' ').forEach(function (n, i) { if (n !== '-') at(t + i, n); }); }
+  function turn(t) { run(t, 'E5 D#5 E5 B4 D5 C5'); }
+  function bar(t, top, hold, bass, tail) { at(t, top, hold); run(t, bass); run(t + 3, tail); }
+  function theme(t) {
+    turn(t);
+    bar(t + 6, 'A4', 2, 'A2 E3 A3', 'C4 E4 A4');
+    bar(t + 12, 'B4', 2, 'E2 E3 G#3', 'E4 G#4 B4');
+    bar(t + 18, 'C5', 2, 'A2 E3 A3', 'E4 E5 D#5');
+    turn(t + 24);
+    bar(t + 30, 'A4', 2, 'A2 E3 A3', 'C4 E4 A4');
+    bar(t + 36, 'B4', 2, 'E2 E3 G#3', 'E4 C5 B4');
+  }
+  run(0, 'E5 D#5');
+  theme(2);
+  bar(44, 'A4', 2, 'A2 E3 A3', 'B4 C5 D5');
+  bar(50, 'E5', 3, 'C3 G3 C4', 'G4 F5 E5');
+  bar(56, 'D5', 3, 'G2 G3 B3', 'F4 E5 D5');
+  bar(62, 'C5', 3, 'A2 E3 A3', 'E4 D5 C5');
+  bar(68, 'B4', 2, 'E2 E3 E4', 'E4 E5');
+  run(75, 'E5 E6 - - D#5');
+  run(80, 'E5 - - D#5 E5 D#5');
+  theme(86);
+  at(128, 'A4', 4); run(128, 'A2 E3'); at(130, 'A3', 3);
+
   var BEAT = 0.23;
-  function freq(i) { return 261.63 * Math.pow(2, i / 12); }
+  function freq(i) { return 65.406 * Math.pow(2, i / 12); }
 
   var audio = null;
   function ctx() {
@@ -128,20 +156,21 @@
 
   var host = document.querySelector('[data-piano]');
   host.innerHTML =
-    '<div class="keys" role="group" aria-label="Two octave piano. Each key plays a note."></div>' +
+    '<div class="keys" role="group" aria-label="Five octave piano. Each key plays a note."></div>' +
     '<div class="piano-foot"><p class="piano-note" data-visit-note>Counting you in…</p>' +
     '<button type="button" class="play-btn" id="playTune" hidden>Play the tune so far</button></div>';
   var keysEl = host.querySelector('.keys');
+  keysEl.style.setProperty('--whites', WHITES);
   var keyEls = [];
   var white = 0;
   for (var k = 0; k < KEYS; k++) {
     var b = document.createElement('button');
     b.type = 'button';
     b.dataset.note = String(k);
-    b.setAttribute('aria-label', 'Play ' + NAMES[k % 12]);
+    b.setAttribute('aria-label', 'Play ' + label(k));
     if (BLACK[k % 12]) {
       b.className = 'key-b';
-      b.style.left = (white * 100 / 14) + '%';
+      b.style.left = (white * 100 / WHITES) + '%';
     } else {
       b.className = 'key-w';
       white += 1;
@@ -199,14 +228,15 @@
     playing = true;
     greeted = true;
     var t = a.currentTime + 0.08;
-    var at = 80;
+    var end = 0;
     for (var n = 0; n <= yours; n++) {
-      (function (key, beats, delay) {
-        tone(key, t + (delay - 80) / 1000, beats * BEAT);
-        setTimeout(function () { flash(key, beats * BEAT * 1000 * 0.8); }, delay);
-      })(TUNE[n][0], TUNE[n][1], at);
-      at += TUNE[n][1] * BEAT * 1000;
+      (function (key, start, beats) {
+        tone(key, t + start * BEAT, beats * BEAT);
+        setTimeout(function () { flash(key, beats * BEAT * 1000 * 0.8); }, 80 + start * BEAT * 1000);
+      })(TUNE[n][0], TUNE[n][1], TUNE[n][2]);
+      end = Math.max(end, TUNE[n][1] + TUNE[n][2]);
     }
+    var at = 80 + end * BEAT * 1000;
     setTimeout(function () { playing = false; }, at + 200);
   });
 
@@ -217,7 +247,7 @@
     document.querySelectorAll('[data-visit-count]').forEach(function (el) { el.textContent = nice; });
     document.querySelector('[data-visit-note]').innerHTML =
       'You are visit <b>' + nice + '</b>. Every visit adds one note of Für Elise, and yours is <b>' +
-      NAMES[key % 12] + '</b>, note ' + (yours + 1) + ' of ' + TUNE.length + '.' +
+      label(key) + '</b>, note ' + (yours + 1) + ' of ' + TUNE.length + '.' +
       (shared ? '' : ' <span class="local">Counted in this browser.</span>');
     keyEls[key].classList.add('is-yours');
     playBtn.hidden = false;

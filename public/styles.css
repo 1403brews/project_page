@@ -108,14 +108,15 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .piano { margin-top: 34px; }
 .piano { scroll-margin-top: 40px; }
 .keys {
-  position: relative; display: grid; grid-template-columns: repeat(14, 1fr); gap: 1px;
-  height: 92px; border-radius: 8px; overflow: hidden;
+  position: relative; display: grid; grid-template-columns: repeat(var(--whites, 35), 1fr); gap: 1px;
+  height: 112px; border-radius: 8px; overflow: hidden;
   border: 1px solid var(--key-line); background: var(--key-line);
 }
 .key-w { background: var(--key-white); height: 100%; transition: background-color 180ms ease; }
 .key-b {
-  position: absolute; top: 0; width: 4.2%; height: 58%; margin-left: -2.1%;
-  background: var(--key-black); border-radius: 0 0 3px 3px; z-index: 2;
+  position: absolute; top: 0; height: 60%;
+  width: calc(62% / var(--whites, 35)); margin-left: calc(-31% / var(--whites, 35));
+  background: var(--key-black); border-radius: 0 0 2px 2px; z-index: 2;
   transition: background-color 180ms ease;
 }
 .key-w:hover { background: color-mix(in srgb, var(--key-on) 12%, var(--key-white)); }
