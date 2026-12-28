@@ -132,7 +132,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* ---------- Shell: photo and page links on the left, the page on the right ---------- */
 .shell { display: grid; grid-template-columns: 200px minmax(0, 720px); gap: 72px; max-width: 1040px; margin: 0 auto; padding: 64px 24px 80px; align-items: start; }
 .rail { position: sticky; top: 64px; }
-.rail-photo img { width: 200px; height: 200px; object-fit: cover; border-radius: 6px; }
+.rail-photo img { width: 200px; height: 208px; object-fit: cover; border-radius: 6px; }
 .rail-nav { display: flex; flex-direction: column; gap: 2px; margin-top: 22px; font-size: 15px; }
 .rail-nav a { text-decoration: none; color: var(--muted); padding: 2px 0; width: fit-content; }
 .rail-nav a:hover { color: var(--text); }
