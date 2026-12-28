@@ -1,0 +1,12 @@
+{
+  "name": "project-page",
+  "main": "worker.js",
+  "compatibility_date": "2026-05-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  // No id: Cloudflare creates the KV namespace on the first deploy.
+  "kv_namespaces": [{ "binding": "VISITS" }]
+}

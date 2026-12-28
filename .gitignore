@@ -8,3 +8,6 @@ Thumbs.db
 # Local dev servers / build output
 node_modules/
 .vercel/
+
+# Wrangler local state
+.wrangler/

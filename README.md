@@ -1,7 +1,7 @@
 # Personal page
 
-Static site: `index.html`, `styles.css`, `script.js`. No build step and no external requests; fonts and media are in `assets/`.
+Static site in `public/`: `index.html`, `styles.css`, `script.js`. No build step; fonts and media are in `public/assets/`.
 
-Open `index.html` in a browser, or serve the folder with any static server.
+Hosted on Cloudflare as a Worker with static assets (`wrangler.jsonc`). `worker.js` answers `/api/visits`, the shared visit count behind the piano on the About page, and stores it in a KV namespace bound as `VISITS`.
 
-The piano at the bottom of the About page counts visits per browser and plays one note of Für Elise for each visit.
+To view it without the counter, open `public/index.html` in a browser.
