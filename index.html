@@ -1,466 +1,310 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nishant Chandna</title>
-  <meta name="description" content="Nishant Chandna, a final-year undergraduate at Delhi Technological University working on SLAM, learned navigation and embodied AI." />
-  <meta name="author" content="Nishant Chandna" />
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Nishant Chandna" />
-  <meta property="og:description" content="Final-year undergraduate at Delhi Technological University, working on SLAM, learned navigation and embodied AI." />
-  <meta property="og:url" content="https://1403brews.github.io/project_page/" />
-  <meta property="og:image" content="https://1403brews.github.io/project_page/assets/profile.jpg" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Nishant Chandna" />
-  <meta name="twitter:description" content="Final-year undergraduate at Delhi Technological University, working on SLAM, learned navigation and embodied AI." />
-  <meta name="twitter:image" content="https://1403brews.github.io/project_page/assets/profile.jpg" />
-
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230085A1'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='30' fill='white'%3ENC%3C/text%3E%3C/svg%3E" />
-
-  <!-- Fonts + icons (same families/aesthetic as the reference theme) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer" />
-
-  <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nishant Chandna</title>
+<meta name="description" content="Nishant Chandna: robotics engineer working on SLAM, learned navigation and embodied AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='4' width='28' height='24' rx='4' fill='%23fff' stroke='%2337352f' stroke-width='2'/%3E%3Cpath d='M11.5 5v23M20.5 5v23' stroke='%2337352f' stroke-width='1.5'/%3E%3Crect x='8.5' y='5' width='6' height='13' rx='1' fill='%2337352f'/%3E%3Crect x='17.5' y='5' width='6' height='13' rx='1' fill='%2337352f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('theme');
+      if (t) document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  })();
+</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-  <a class="skip-link" href="#about">Skip to content</a>
-
-  <!-- ============================== NAVBAR ============================== -->
-  <nav class="navbar">
-    <div class="navbar-inner">
-      <a class="brand" href="#top">Nishant Chandna</a>
-      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
+<div class="shell">
+  <aside class="rail">
+    <a href="#about" class="rail-photo"><img src="assets/media/profile.jpg" alt="Nishant Chandna" width="200" height="200"></a>
+    <nav class="rail-nav" aria-label="Pages">
+      <a href="#about" data-nav="about">About</a>
+      <a href="#news" data-nav="news">News</a>
+      <a href="#work" data-nav="work">Work</a>
+      <a href="#gallery" data-nav="gallery">Gallery</a>
+    </nav>
+    <div class="rail-foot">
+      <a class="visit-chip" href="#visits" title="Visits to this page"><svg class="mini-piano" viewBox="0 0 20 16" width="20" height="16" aria-hidden="true"><rect x=".75" y=".75" width="18.5" height="14.5" rx="2.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 1v14M13 1v14" stroke="currentColor" stroke-width="1"/><rect x="5" y="1" width="4" height="8" rx=".6" fill="currentColor"/><rect x="11" y="1" width="4" height="8" rx=".6" fill="currentColor"/></svg><span data-visit-count>–</span><span class="sr">visits</span></a>
+      <button class="icon-btn" id="themeBtn" aria-label="Switch between light and dark theme">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="5.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2.75a5.25 5.25 0 0 1 0 10.5z" fill="currentColor"/></svg>
       </button>
-      <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#news">News</a>
-        <a href="#honors">Achievements</a>
-        <a href="#publications">Publications</a>
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="assets/Nishant_Resume.pdf" target="_blank" rel="noopener">CV</a>
-      </div>
     </div>
-  </nav>
+  </aside>
 
-  <!-- ============================== HEADER ============================== -->
-  <header class="intro" id="top">
-    <img class="avatar" src="assets/profile.jpg" alt="Nishant Chandna" />
-    <h1>Nishant Chandna</h1>
-    <p class="tagline">Final-year Undergraduate, DTU &middot; SLAM, Learned Navigation &amp; Embodied AI</p>
-  </header>
+  <main class="doc" id="main">
 
-  <!-- ============================== CONTENT ============================== -->
-  <main class="content">
+    <div class="view prose" data-view="about" id="about">
+      <h1>Hi, I'm Nishant.</h1>
+      <!-- Intro text: placeholder until Nishant sends his own words. -->
+      <p>I'm a Member of Technical Staff, Robotics at <b>FPV Labs</b> in Bangalore. I'm interested in how robots perceive, learn and navigate the physical world.</p>
+      <p>Before this I led the undergraduate team <a href="#gallery">UAS-DTU</a> in the DARPA Triage Challenge.</p>
 
-    <!-- ABOUT -->
-    <section id="about">
-      <p>
-        Hi, I&rsquo;m Nishant. I&rsquo;m a final-year undergrad at
-        <a href="https://dtu.ac.in/" target="_blank" rel="noopener">Delhi Technological University</a>
-        and Autonomy Lead at <a href="https://www.uasdtu.in/" target="_blank" rel="noopener">UAS-DTU</a>.
-      </p>
-      <p>
-        I&rsquo;m a robotics generalist interested in how robots perceive, learn, and navigate the
-        physical world. My work spans SLAM, learned navigation, perception, and embodied AI.
-        Right now, I work on egocentric perception and sim-to-real manipulation at
-        <strong>FPV Labs</strong>, and vision-language navigation at <strong>SAIR Lab</strong>.
-        Previously, at <strong>RRC, IIIT Hyderabad</strong>, I worked on LiDAR and visual odometry,
-        including degeneracy-aware LiDAR SLAM for corridors and tunnels and learned costmap
-        prediction for navigation.
-      </p>
-      <p>
-        I also lead the autonomy team at UAS-DTU, which took 2nd place and $210,000 across two phases of the
-        <a href="https://www.darpa.mil/research/challenges/darpa-triage-challenge" target="_blank" rel="noopener">DARPA Triage Challenge</a>.
-      </p>
+      <figure class="quote">
+        <blockquote>Leanness is a methodology, not a goal. Making small changes to things that already exist might lead you to a local maximum, but it won't help you find the global maximum.</blockquote>
+        <figcaption>Peter Thiel, <cite>Zero to One</cite></figcaption>
+      </figure>
 
-      <div class="badges">
-        <a class="badge badge-linkedin" href="https://www.linkedin.com/in/nishant-chandna-482881280/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
-        <a class="badge badge-github" href="https://github.com/NishantChandna1403" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
-        <a class="badge badge-email" href="mailto:chandna.nishant@gmail.com"><i class="fa-solid fa-envelope"></i> Email</a>
-        <a class="badge badge-x" href="https://x.com/nishantchandna_" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i> X</a>
-        <a class="badge badge-scholar" href="https://scholar.google.com/citations?user=DFsD60gAAAAJ&amp;hl=en" target="_blank" rel="noopener"><i class="fa-solid fa-graduation-cap"></i> Scholar</a>
-        <a class="badge badge-cv" href="assets/Nishant_Resume.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines"></i> CV</a>
-      </div>
-    </section>
-
-    <!-- RESEARCH INTERESTS -->
-    <section id="interests">
-      <h2>Research Interests</h2>
-      <ul class="tags">
-        <li>SLAM &amp; State Estimation</li>
-        <li>Egocentric Perception</li>
-        <li>Learned Navigation</li>
-        <li>Vision-Language Navigation</li>
-        <li>Sim-to-Real Transfer</li>
-        <li>Policy Evaluation &amp; Benchmarking</li>
+      <h2>Right now</h2>
+      <ul class="plain">
+        <li>robot learning</li>
+        <li>real-to-sim-to-real</li>
+        <li>data engines for robot learning</li>
       </ul>
-    </section>
 
-    <!-- NEWS -->
-    <section id="news">
+      <h2>Contact</h2>
+      <p>The fastest way to reach me is <a href="mailto:chandna.nishant@gmail.com">chandna.nishant@gmail.com</a>.</p>
+      <p class="links">
+        <a href="https://github.com/NishantChandna1403" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/nishant-chandna-482881280/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://scholar.google.com/citations?user=DFsD60gAAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar</a>
+        <a href="https://x.com/nishantchandna_" target="_blank" rel="noopener">X</a>
+        <a href="assets/Nishant_Chandna_Resume.pdf" target="_blank" rel="noopener">CV</a>
+      </p>
+
+      <div class="piano" id="visits" data-piano></div>
+    </div>
+
+    <div class="view" data-view="news">
+    <section id="news" data-title="News">
       <h2>News</h2>
       <ul class="news">
-        <li><span class="date">2026</span> <span class="emoji">🎉</span> <em>Plann3r</em> accepted at <strong>CoRL 2026</strong>.</li>
-        <li><span class="date">May 2026</span> <span class="emoji">🚀</span> Joined <strong>FPV Labs</strong> (Bangalore) as a Founding Research Intern.</li>
-        <li><span class="date">Apr 2026</span> <span class="emoji">📍</span> Joined <strong>SAIR Lab, University at Buffalo</strong> as a Voluntary Researcher.</li>
-        <li><span class="date">Feb 2026</span> <span class="emoji">🧭</span> Started at <strong>RRC, IIIT Hyderabad</strong> with Prof. Sourav Garg.</li>
-        <li><span class="date">2025</span> <span class="emoji">🎉</span> <em>DAMM-LOAM</em> accepted at the <strong>IROS 2025 Active Perception Workshop</strong>.</li>
-        <li><span class="date">2025</span> <span class="emoji">🏆</span> 2nd place (self-funded) at the <strong>DARPA Triage Challenge Phase-2</strong>, worth $150,000.</li>
-        <li><span class="date">2024</span> <span class="emoji">🏆</span> 2nd place (self-funded) at the <strong>DARPA Triage Challenge Phase-1</strong>, worth $60,000.</li>
+        <li><span class="when">Nov 2026</span><span>UAS-DTU took 1st in Technical Capabilities at the <a href="#gallery">DARPA Triage Challenge Finals</a>, with a $300,000 prize.</span></li>
+        <li><span class="when">2026</span><span>Plann3r accepted at the Conference on Robot Learning (CoRL) 2026.</span></li>
+        <li><span class="when">2026</span><span>Our SLAM stack reached rank 1 on the LaMAria benchmark, mono + IMU category.</span></li>
+        <li><span class="when">May 2026</span><span>Joined FPV Labs, Bangalore, as Member of Technical Staff, Robotics.</span></li>
+        <li><span class="when">2025</span><span>DAMM-LOAM accepted at the IROS 2025 Workshop on Active Perception.</span></li>
+        <li><span class="when">2025</span><span>2nd place, self-funded category, at DARPA Triage Challenge Phase 2, with a $150,000 prize.</span></li>
+        <li><span class="when">2024</span><span>2nd place, self-funded category, at DARPA Triage Challenge Phase 1, with a $60,000 prize.</span></li>
       </ul>
     </section>
-  </main>
 
-  <!-- HONORS (full-width band) -->
-  <section id="honors" class="band">
-    <div class="band-inner">
-      <h2>Achievements</h2>
-      <div class="awards">
-
-        <a class="award" href="https://www.darpa.mil/research/challenges/darpa-triage-challenge" target="_blank" rel="noopener">
-          <div class="award-media"><img src="assets/media/award-darpa-p2.jpg" alt="DARPA Triage Challenge Phase-2 award" loading="lazy" /></div>
-          <div class="award-body">
-            <div class="award-head">
-              <h3>DARPA Triage Challenge Phase-2</h3>
-              <span class="prize">$150,000</span>
-            </div>
-            <p>2nd Position, self-funded category.</p>
-          </div>
-        </a>
-
-        <a class="award" href="https://www.darpa.mil/research/challenges/darpa-triage-challenge" target="_blank" rel="noopener">
-          <div class="award-media"><img src="assets/media/award-darpa-p1.jpg" alt="DARPA Triage Challenge Phase-1 award" loading="lazy" /></div>
-          <div class="award-body">
-            <div class="award-head">
-              <h3>DARPA Triage Challenge Phase-1</h3>
-              <span class="prize">$60,000</span>
-            </div>
-            <p>2nd Position, self-funded category. The only Asian and undergraduate team to qualify.</p>
-          </div>
-        </a>
-
-        <div class="award">
-          <div class="award-media"><img src="assets/media/award-icuas.jpg" alt="ICUAS 2024 UAV competition award" loading="lazy" /></div>
-          <div class="award-body">
-            <div class="award-head">
-              <h3>ICUAS 2024 UAV Competition</h3>
-              <span class="prize">2nd &amp; 3rd</span>
-            </div>
-            <p>2nd in the simulation stage, 3rd in the physical stage.</p>
-          </div>
-        </div>
-
-        <div class="award">
-          <div class="award-media"><img src="assets/media/award-global.jpg" alt="Global Innovation Excellence Award" loading="lazy" /></div>
-          <div class="award-body">
-            <div class="award-head">
-              <h3>Global Innovation Excellence Award</h3>
-              <span class="prize">2025 &amp; 2026</span>
-            </div>
-            <p>W-AHEAD Foundation, in both years.</p>
-          </div>
-        </div>
-
-
-        <div class="award">
-          <div class="award-media"><img src="assets/media/award-research-excellence.jpg" alt="Research Excellence Award at the DTU Golden Pride Function" loading="lazy" /></div>
-          <div class="award-body">
-            <div class="award-head">
-              <h3>Research Excellence Award</h3>
-              <span class="prize">2026</span>
-            </div>
-            <p>Delhi Technological University, presented at the Golden Pride Function.</p>
-          </div>
-        </div>
-
-      </div>
+    <section id="honors" data-title="Honors">
+      <h2>Honors</h2>
+      <ul class="honors">
+        <li>
+          <button class="thumb" data-full="assets/img/component_gate_winner.jpg" data-cap="DARPA Triage Challenge Finals: Component Testing Gate winner, UAS-DTU."><img src="assets/img/component_gate_winner.jpg" alt="Open photo: team with the $300,000 cheque" loading="lazy"></button>
+          <div class="h-main"><span class="row-title">DARPA Triage Challenge Finals</span><span class="tag green">1st, Technical Capabilities</span></div>
+          <span class="h-prize">$300,000</span>
+          <span class="h-year">2026</span>
+        </li>
+        <li>
+          <button class="thumb" data-full="assets/media/award-darpa-p2.jpg" data-cap="DARPA Triage Challenge Phase 2: 2nd prize, $150,000."><img src="assets/media/award-darpa-p2.jpg" alt="Open photo: Phase 2 award stage" loading="lazy"></button>
+          <div class="h-main"><span class="row-title">DARPA Triage Challenge, Phase 2</span><span class="tag blue">2nd, self-funded</span></div>
+          <span class="h-prize">$150,000</span>
+          <span class="h-year">2025</span>
+        </li>
+        <li>
+          <button class="thumb" data-full="assets/media/award-darpa-p1.jpg" data-cap="DARPA Triage Challenge Phase 1: 2nd place, $60,000."><img src="assets/media/award-darpa-p1.jpg" alt="Open photo: team with the Phase 1 cheque" loading="lazy"></button>
+          <div class="h-main"><span class="row-title">DARPA Triage Challenge, Phase 1</span><span class="tag blue">2nd, self-funded</span></div>
+          <span class="h-prize">$60,000</span>
+          <span class="h-year">2024</span>
+        </li>
+        <li>
+          <button class="thumb" data-full="assets/media/award-icuas.jpg" data-cap="ICUAS 2024 UAV Competition."><img src="assets/media/award-icuas.jpg" alt="Open photo: ICUAS team" loading="lazy"></button>
+          <div class="h-main"><span class="row-title">ICUAS UAV Competition</span><span class="tag purple">2nd simulation, 3rd physical</span></div>
+          <span class="h-prize">24 teams</span>
+          <span class="h-year">2024</span>
+        </li>
+        <li>
+          <button class="thumb" data-full="assets/media/award-global.jpg" data-cap="Global Innovation Excellence Award, W-AHEAD Foundation."><img src="assets/media/award-global.jpg" alt="Open photo: award ceremony" loading="lazy"></button>
+          <div class="h-main"><span class="row-title">Global Innovation Excellence Award</span><span class="tag yellow">W-AHEAD Foundation</span></div>
+          <span class="h-prize"></span>
+          <span class="h-year">2025, 2026</span>
+        </li>
+        <li>
+          <button class="thumb" data-full="assets/media/award-research-excellence.jpg" data-cap="Research Excellence Award, Delhi Technological University."><img src="assets/media/award-research-excellence.jpg" alt="Open photo: Golden Pride Function" loading="lazy"></button>
+          <div class="h-main"><span class="row-title">Research Excellence Award</span><span class="tag orange">Delhi Technological University</span></div>
+          <span class="h-prize"></span>
+          <span class="h-year">2026</span>
+        </li>
+      </ul>
+          </section>
     </div>
-  </section>
 
-  <main class="content">
+    <div class="view" data-view="work">
+    <section id="experience" data-title="Experience">
+      <h2>Experience</h2>
+      <ol class="timeline">
+        <li><div class="when">2026 to now</div><div class="what"><h3>Member of Technical Staff, Robotics <span class="org">FPV Labs, Bangalore</span></h3><p>Egocentric SLAM in production, the UMI-360 data-collection gripper, and LiDAR-grounded real-to-sim.</p></div></li>
+        <li><div class="when">2026</div><div class="what"><h3>Volunteer Researcher <span class="org">SAIR Lab, University at Buffalo</span></h3><p>Connected the lab's vision-language navigation stack to OmniNavBench, a multi-embodiment benchmark.</p></div></li>
+        <li><div class="when">2026</div><div class="what"><h3>Research Intern <span class="org">RRC, IIIT Hyderabad, with Prof. Sourav Garg</span></h3><p>Developed Plann3r, a learned planning-cost model built on VGGT. Accepted at CoRL 2026.</p></div></li>
+        <li><div class="when">2025</div><div class="what"><h3>Research Intern <span class="org">RRC, IIIT Hyderabad, with Prof. Madhava Krishna</span></h3><p>Degeneracy-aware LiDAR odometry with loop closure, which became DAMM-LOAM.</p></div></li>
+        <li><div class="when">2023 to now</div><div class="what"><h3>Vice Captain and Autonomy Lead <span class="org">UAS-DTU</span></h3><p>Lead a 30-person team and its autonomy group through three stages of the DARPA Triage Challenge.</p></div></li>
+      </ol>
+      <p class="edu">B.Tech Mechanical Engineering, <a href="https://dtu.ac.in/" target="_blank" rel="noopener">Delhi Technological University</a>, CGPA 9.42.</p>
+    </section>
 
-    <!-- PUBLICATIONS -->
-    <section id="publications">
+    <section id="projects" data-title="Projects">
+      <h2>Projects</h2>
+
+      <article class="feature" id="umi360">
+        <div class="feature-media">
+          <video class="autoclip" muted loop playsinline preload="none" poster="assets/media/umi360-poster.jpg" data-src="assets/media/umi360.mp4" aria-label="UMI-360 pipeline output: gripper pose, jaw angle and both fisheye lenses"></video>
+        </div>
+        <div class="feature-text">
+          <h3>UMI-360</h3>
+          <p>A hand-held gripper that records robot manipulation data with a single 360° camera. Record a demonstration, and one video file becomes a metric 6-DoF gripper trajectory with the jaw opening for every frame, ready for policy training.</p>
+          <p>I owned it end to end: mechanical design, camera-IMU calibration, visual-inertial SLAM and the perception that reads the jaw angle.</p>
+          <dl class="facts">
+            <div><dt>Return error over 25 to 30 m</dt><dd>2 to 5 mm</dd></div>
+            <div><dt>Calibration residual</dt><dd>0.84 px</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="feature flip" id="slam">
+        <div class="feature-media">
+          <video class="autoclip" muted loop playsinline preload="none" poster="assets/media/ego-slam-poster.jpg" data-src="assets/media/ego-slam.mp4" aria-label="Visual-inertial pose estimation: head camera with tracked features beside the estimated trajectory"></video>
+        </div>
+        <div class="feature-text">
+          <h3>Egocentric SLAM</h3>
+          <p>Visual-inertial SLAM for cameras people wear while they work, built and deployed at FPV Labs. It runs across more than 5,000 hours of recordings, and I benchmarked it against DROID-W, OpenVINS and ORB-SLAM3.</p>
+        </div>
+      </article>
+
+      <ul class="rows">
+        <li>
+          <img src="assets/media/real2sim-poster.jpg" alt="" loading="lazy">
+          <div>
+            <h3>LiV</h3>
+            <p>Turns a handheld LiDAR and phone capture into a photorealistic, metric-scale simulation scene for robot training.</p>
+            <p class="meta">Gaussian Splatting, FAST-LIO2, Isaac Sim</p>
+          </div>
+        </li>
+        <li>
+          <img src="assets/media/faireval-poster.jpg" alt="" loading="lazy">
+          <div>
+            <h3>FairEval</h3>
+            <p>Makes real-robot policy checkpoints comparable by replaying identical layouts. Used to test a fine-tuned VLA across 161 episodes and 129k frames.</p>
+            <p class="meta">LeRobot, PyTorch, SO-101</p>
+          </div>
+        </li>
+        <li>
+          <img src="assets/media/damm-loam-poster.jpg" alt="" loading="lazy">
+          <div>
+            <h3>DAMM-LOAM</h3>
+            <p>LiDAR odometry that stays accurate in corridors and tunnels, where standard methods drift. Published at an IROS 2025 workshop.</p>
+            <p class="meta">C++, GTSAM</p>
+          </div>
+        </li>
+        <li>
+          <img src="assets/media/fruit-detection-poster.jpg" alt="" loading="lazy">
+          <div>
+            <h3>UAV fruit counting</h3>
+            <p>Autonomous greenhouse drone: 98% counting accuracy in simulation, 90% in real flights. Published at ICUAS 2025.</p>
+            <p class="meta">ROS, YOLOv8, ArduPilot</p>
+          </div>
+        </li>
+        <li>
+          <img src="assets/media/collision-avoidance-poster.jpg" alt="" loading="lazy">
+          <div>
+            <h3>GPS-denied flight</h3>
+            <p>Indoor collision avoidance on a small quadrotor with VINS-Mono and EGO-Planner.</p>
+            <p class="meta">C++, PX4, ROS</p>
+          </div>
+        </li>
+        <li>
+          <img src="assets/media/pyflyt.gif" alt="" loading="lazy">
+          <div>
+            <h3>PyFlyt</h3>
+            <p>Reward-shaping contribution to an open-source drone RL library. Merged upstream and released in v0.29.0.</p>
+            <p class="meta">PyBullet, Gymnasium</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="publications" data-title="Publications">
       <h2>Publications</h2>
 
-      <div class="entry">
-        <h3>Plann3r: Predicting Planning Costs Grounded in 3D</h3>
-        <p class="venue"><em>Conference on Robot Learning (CoRL) 2026</em></p>
-        <p class="desc">Predicts a per-pixel geodesic cost map from a query image to a subgoal pixel, and drives VGGT-Nav, a single-camera navigation pipeline. Because the costs are geodesic rather than straight-line, the robot reasons about walls and doorways: it reaches goals seen but never visited on the prior route and takes shortcuts the demonstration did not, outperforming image-level (GNM, PixNav) and object-level (RoboHop, ObjectReact) methods on HM3D.</p>
-      </div>
+      <details class="toggle">
+        <summary>
+          <span class="t-title">Plann3r: Predicting Planning Costs Grounded in 3D</span>
+          <span class="tag green">CoRL 2026</span>
+        </summary>
+        <div class="t-body">
+          <p>Plann3r predicts a per-pixel geodesic cost map from a query image to a subgoal pixel. It drives VGGT-Nav, a single-camera navigation pipeline: offline, costs are propagated back from the goal through overlapping submaps; online, the query is localized through cross-frame attention with no explicit feature matching.</p>
+          <p>Because the costs are geodesic rather than straight-line, the robot reasons about walls and doorways. It reaches goals that were seen but never visited, takes shortcuts the demonstration did not, and outperforms image-level (GNM, PixNav) and object-level (RoboHop, ObjectReact) methods in HM3D.</p>
+        </div>
+      </details>
 
-      <div class="entry">
-        <h3>DAMM-LOAM: Degeneracy-Aware Multi-Metric LiDAR Odometry and Mapping</h3>
-        <p class="venue"><em>IROS 2025 Active Perception Workshop</em></p>
-        <p class="desc">Stays accurate in degenerate scenes such as long featureless corridors, where the geometry leaves some directions of motion poorly constrained, and outperforms existing LOAM methods in both degenerate and outdoor scenes.</p>
-        <p class="entry-links"><a class="pill pill-link" href="https://arxiv.org/abs/2510.13287" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> arXiv</a></p>
-      </div>
+      <details class="toggle">
+        <summary>
+          <span class="t-title">DAMM-LOAM: Degeneracy-Aware Multi-Metric LiDAR Odometry and Mapping</span>
+          <span class="tag blue">IROS 2025 Workshop</span>
+        </summary>
+        <div class="t-body">
+          <p>A LiDAR odometry and mapping method that stays accurate in degenerate scenes such as long featureless corridors, where the geometry leaves some directions of motion poorly constrained. It outperforms existing LOAM methods in both degenerate and outdoor scenes.</p>
+          <p><a href="https://arxiv.org/abs/2510.13287" target="_blank" rel="noopener">Read on arXiv</a></p>
+        </div>
+      </details>
 
-      <div class="entry">
-        <h3>Autonomous UAV Navigation and Mapping for Accurate Fruit Detection and Counting in Controlled Environments: Simulation and Real-World Validation</h3>
-        <p class="venue"><em>International Conference on Unmanned Aircraft Systems (ICUAS) 2025</em></p>
-        <p class="desc">Autonomous fruit counting for controlled-environment agriculture, validated in simulation and in the real world. A hybrid A*&ndash;TSP planner flies an efficient 3D route through the greenhouse, and LiDAR mapping with point-cloud filtering keeps fruit seen from several viewpoints from being counted twice, reaching <strong>98%</strong> counting accuracy in simulation and <strong>90%</strong> in real flights. Placed 2nd of 24 teams in simulation and 3rd overall at the ICUAS 2024 UAV Competition.</p>
-        <p class="entry-links"><a class="pill pill-link" href="https://ieeexplore.ieee.org/document/11007888" target="_blank" rel="noopener"><i class="fa-solid fa-up-right-from-square"></i> IEEE Xplore</a></p>
-      </div>
+      <details class="toggle">
+        <summary>
+          <span class="t-title">Autonomous UAV Navigation and Mapping for Accurate Fruit Detection and Counting in Controlled Environments</span>
+          <span class="tag purple">ICUAS 2025</span>
+        </summary>
+        <div class="t-body">
+          <p>Autonomous fruit counting for controlled-environment agriculture, validated in simulation and real flights. A hybrid A*–TSP planner gives an efficient 3D route, and LiDAR mapping with point-cloud filtering stops fruit seen from several viewpoints being counted twice. 98% counting accuracy in simulation, 90% in the real world.</p>
+          <p><a href="https://ieeexplore.ieee.org/document/11007888" target="_blank" rel="noopener">Read on IEEE Xplore</a></p>
+        </div>
+      </details>
     </section>
-  </main>
 
-  <!-- PROJECTS (full-width band) -->
-  <section id="projects" class="band">
-    <div class="band-inner">
-      <h2>Projects</h2>
-      <div class="cards">
-
-        <article class="card">
-          <div class="card-media">
-            <img src="assets/media/real2sim.jpg" alt="Photorealistic simulation render of a tabletop scene with a robot arm, built from a LiV capture" loading="lazy" style="object-position: center 8%;" />
-          </div>
-          <div class="card-body">
-            <h3>LiV: Metric Real-to-Sim Assets from LiDAR and Vision</h3>
-            <p>A phone bolted to a 360&deg; Livox LiDAR turns a handheld capture into photorealistic, sim-ready USD scenes. The LiDAR supplies every metric quantity (scale, gravity, splat depth, object size) while learned models supply appearance and unseen geometry, and a VLM infers mass and material. Each attribute is tagged measured, derived, human-confirmed or inferred.</p>
-            <p class="stack"><span>Livox Mid-360</span><span>FAST-LIO2</span><span>Gaussian Splatting</span><span>SAM 2</span><span>Hunyuan3D</span><span>USD</span><span>Isaac Sim</span></p>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-media">
-            <video src="assets/media/damm-loam.mp4" muted loop playsinline preload="metadata" aria-label="DAMM-LOAM degeneracy-aware LiDAR odometry"></video>
-          </div>
-          <div class="card-body">
-            <h3>DAMM-LOAM: Degeneracy-Aware LiDAR Odometry</h3>
-            <p>LiDAR SLAM for corridors and tunnels: degeneracy-aware weighting, Scan-Context loop closure, factor-graph optimization.</p>
-            <p class="stack"><span>C++</span><span>Python</span><span>LIO</span><span>SLAM</span><span>GTSAM</span></p>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-media">
-            <video src="assets/media/faireval.mp4" muted loop playsinline preload="metadata" aria-label="FairEval scored evaluation run"></video>
-          </div>
-          <div class="card-body">
-            <h3>FairEval: Honest Policy Evaluation</h3>
-            <p>An evaluation harness that makes real-robot policy checkpoints fairly comparable. Every checkpoint is tested on the same object layouts in the same order, with the scene restaged to match the first run, so a score reflects the policy rather than the setup. Also measures how well a fine-tuned VLA holds up to changes in camera zoom, focus, lighting and framing.</p>
-            <p class="stack"><span>LeRobot</span><span>PyTorch</span><span>OpenCV</span><span>SO-101</span></p>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-media">
-            <video src="assets/media/forest-mapping.mp4" muted loop playsinline preload="metadata" aria-label="Drone-based forest mapping"></video>
-          </div>
-          <div class="card-body">
-            <h3>Drone-based Forest Mapping</h3>
-            <p>PX4 UAV mapping a simulated forest with GenZ-ICP, benchmarked against KISS-ICP, fused with GPS and IMU under confidence-based dynamic weighting, in custom Gazebo environments built to test the pipeline.</p>
-            <p class="stack"><span>Python</span><span>Bash</span><span>PX4</span><span>ROS</span></p>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-media">
-            <video src="assets/media/collision-avoidance.mp4" muted loop playsinline preload="metadata" aria-label="Indoor collision avoidance"></video>
-          </div>
-          <div class="card-body">
-            <h3>Collision Avoidance with EGO-Planner &amp; VINS-Mono</h3>
-            <p>GPS-denied indoor navigation and collision avoidance, using VINS-Mono for visual-inertial state estimation and EGO-Planner for real-time local trajectories, integrated on a lightweight PX4/ROS quadrotor for fast flight through cluttered spaces.</p>
-            <p class="stack"><span>C++</span><span>VIO</span><span>PX4</span><span>ROS</span></p>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-media">
-            <img src="assets/media/pyflyt.gif" alt="PyFlyt quadrotor reinforcement learning environment" loading="lazy" />
-          </div>
-          <div class="card-body">
-            <h3>PyFlyt: Reward Shaping for UAV Reinforcement Learning</h3>
-            <p>Open-source contribution to PyFlyt, a PyBullet library for drone RL. Designed a quadratic yaw-rate penalty for its QuadX hover, waypoint, pole-balancing and ball-in-cup tasks that curbs aggressive yawing and improves flight stability. Merged upstream and released in PyFlyt 0.29.0 as the v4 environments.</p>
-            <p class="stack"><span>Python</span><span>PyBullet</span><span>Gymnasium</span><span>Stable-Baselines3</span></p>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-media">
-            <video src="assets/media/fruit-detection.mp4" muted loop playsinline preload="metadata" aria-label="UAV fruit detection in a greenhouse"></video>
-          </div>
-          <div class="card-body">
-            <h3>UAV Fruit Detection &amp; Counting (ICUAS&rsquo;24)</h3>
-            <p>A drone that counts fruit in a greenhouse on its own: a hybrid A*&ndash;TSP planner flies an efficient 3D route, and LiDAR mapping stops fruit from being counted twice. 98% accurate in simulation and 90% in real flights.</p>
-            <p class="stack"><span>Python</span><span>ROS</span><span>YOLOv8</span><span>Gazebo</span><span>ArduPilot</span></p>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-media">
-            <img src="assets/media/darpa-team.jpg" alt="DARPA Triage Challenge team" loading="lazy" />
-          </div>
-          <div class="card-body">
-            <h3>DARPA Triage Challenge: Autonomy Stack</h3>
-            <p>Perception, planning and control for a team of ground and aerial robots doing triage in unknown environments. 2nd place in the self-funded category across both phases, and the only Asian and undergraduate team to qualify.</p>
-            <p class="stack"><span>Python</span><span>ROS</span><span>PX4</span><span>Perception</span></p>
-          </div>
-        </article>
-
-      </div>
+    <section id="skills" data-title="Skills">
+      <h2>Skills</h2>
+      <dl class="props">
+        <div><dt>Robotics and simulation</dt><dd class="tags"><span class="tag gray">ROS / ROS 2</span><span class="tag gray">PX4</span><span class="tag gray">Gazebo</span><span class="tag gray">Isaac Sim</span><span class="tag gray">Isaac Lab</span><span class="tag gray">OmniGibson</span><span class="tag gray">ArduPilot SITL</span><span class="tag gray">LeRobot</span><span class="tag gray">Docker</span></dd></div>
+        <div><dt>Perception and estimation</dt><dd class="tags"><span class="tag blue">SLAM</span><span class="tag blue">VIO / LIO</span><span class="tag blue">Sensor fusion</span><span class="tag blue">GTSAM</span><span class="tag blue">Kalibr</span><span class="tag blue">Gaussian Splatting</span><span class="tag blue">3D reconstruction</span></dd></div>
+        <div><dt>Learning</dt><dd class="tags"><span class="tag green">Python</span><span class="tag green">PyTorch</span><span class="tag green">Imitation learning</span><span class="tag green">VLN</span><span class="tag green">VLA policies</span><span class="tag green">Reinforcement learning</span></dd></div>
+        <div><dt>Hardware</dt><dd class="tags"><span class="tag orange">Jetson Orin</span><span class="tag orange">Jetson Nano</span><span class="tag orange">Pixhawk</span><span class="tag orange">LiDAR</span><span class="tag orange">Intel RealSense</span><span class="tag orange">OAK-D</span><span class="tag orange">SO-101 arm</span></dd></div>
+      </dl>
+    </section>
     </div>
-  </section>
 
-  <main class="content">
+    <div class="view" data-view="gallery" id="gallery">
+    <section id="finals" data-title="DARPA Finals">
+      <h2>DARPA Triage Challenge</h2>
+      <p>Robots search a mass-casualty scene, find each person and read their vital signs from a distance, so medics know who to reach first. I led autonomy for UAS-DTU: navigation and exploration for a mixed team of rovers and drones. We were the only Asian and undergraduate team to qualify, placed 2nd in both earlier phases, and took 1st in Technical Capabilities at the Finals.</p>
 
-    <!-- EXPERIENCE -->
-    <section id="experience">
-      <h2>Experience</h2>
-      <ul class="cv-list">
-        <li><span class="when">May 2026 &ndash; Present</span><span class="role"><strong>Founding Research Intern</strong>, FPV Labs, Bangalore<br /><span class="sub">Worked on <strong>head-pose estimation from multimodal egocentric data</strong>, developing uncertainty-aware optimization for accurate pose estimates under the continuous motion and non-rigid dynamics of the human body. On manipulation, worked on <strong>LiV</strong>, a LiDAR-grounded real-to-sim pipeline that converts video into photorealistic robot training environments using <strong>Gaussian Splatting</strong>, with metric-scale reconstruction and automated object asset generation.</span></span></li>
-        <li><span class="when">Apr 2026 &ndash; Present</span><span class="role"><strong>Voluntary Researcher</strong>, SAIR Lab, University at Buffalo<br /><span class="sub">Integrating the lab&rsquo;s vision-language navigation stack with OmniNavBench (RSS 2026), a multi-embodiment navigation benchmark, including the policy-server bridge that feeds ground-truth odometry and depth-projected scans in place of the benchmark&rsquo;s intrinsics- and TF-dependent depth interface.</span></span></li>
-        <li><span class="when">Feb 2026 &ndash; May 2026</span><span class="role"><strong>Research Intern</strong>, RRC, IIIT Hyderabad (Prof. Sourav Garg)<br /><span class="sub">Plann3r, which predicts a per-pixel geodesic cost map from a query image to a subgoal pixel. Built on VGGT: a learnable goal token marks the subgoal and an MLP head maps each patch embedding to a cost.</span></span></li>
-        <li><span class="when">May 2025 &ndash; Jul 2025</span><span class="role"><strong>Research Intern</strong>, RRC, IIIT Hyderabad (Prof. Madhava Krishna)<br /><span class="sub">Degeneracy detection and localizability analysis for LiDAR odometry, plus Scan-Context place recognition and a factor graph that applies the resulting loop closures to correct ICP drift across the map.</span></span></li>
-        <li><span class="when">Aug 2023 &ndash; Present</span><span class="role"><strong>Vice Captain &amp; Autonomy Lead</strong>, UAS-DTU<br /><span class="sub">Vice Captain of a 30-person team and head of the autonomy sub-team, responsible for navigation and exploration in unknown environments. Built and integrated perception, planning and control for ground and aerial robots through both DARPA Triage Challenge phases.</span></span></li>
-      </ul>
+      <div class="reel-wrap">
+        <div class="reel" id="reel" tabindex="0" aria-label="Photos and videos from the DARPA Triage Challenge. Scroll sideways for more.">
+        <figure><button class="shot" data-full="assets/img/component_gate_winner.jpg" data-cap="Component Testing Gate winner, $300,000."><img src="assets/img/component_gate_winner.jpg" alt="The UAS-DTU team holding a $300,000 cheque in front of a sign reading Component Testing Gate Winner." loading="lazy"></button><figcaption>Component Testing Gate winner, $300,000</figcaption></figure>
+        <figure><video controls preload="none" playsinline poster="assets/img/gate2_3.jpg" src="assets/video/gates2and3.mp4"></video><figcaption>Gates 2 and 3 (video)</figcaption></figure>
+        <figure><button class="shot" data-full="assets/img/auramaxxing.jpg" data-cap="Debugging between runs."><img src="assets/img/auramaxxing.jpg" alt="Three team members crouched around a laptop." loading="lazy"></button><figcaption>Debugging between runs</figcaption></figure>
+        <figure><button class="shot" data-full="assets/img/fixing_rover.jpg" data-cap="Rover repairs on the tarmac."><img src="assets/img/fixing_rover.jpg" alt="Two team members in hard hats working on a rover." loading="lazy"></button><figcaption>Rover repairs on the tarmac</figcaption></figure>
+        <figure><video controls preload="none" playsinline poster="assets/img/g4_run.jpg" src="assets/video/gate4.mp4"></video><figcaption>Gate 4 run (video)</figcaption></figure>
+        <figure><button class="shot" data-full="assets/img/fixing_uav.jpg" data-cap="Getting the UAV ready."><img src="assets/img/fixing_uav.jpg" alt="Two people adjusting a quadrotor on the floor." loading="lazy"></button><figcaption>Getting the UAV ready</figcaption></figure>
+        <figure><button class="shot" data-full="assets/img/field.jpg" data-cap="A rover approaches a casualty."><img src="assets/img/field.jpg" alt="A rover with a sensor mast driving through grass toward a casualty." loading="lazy"></button><figcaption>A rover approaches a casualty</figcaption></figure>
+        <figure><button class="shot" data-full="assets/img/setting_up.jpg" data-cap="Assembly in the team tent."><img src="assets/img/setting_up.jpg" alt="Team members assembling rover chassis in a tent." loading="lazy"></button><figcaption>Assembly in the team tent</figcaption></figure>
+        <figure><button class="shot" data-full="assets/img/gate4_setup.jpg" data-cap="Setting up for Gate 4."><img src="assets/img/gate4_setup.jpg" alt="Two operators with a tripod and a rover." loading="lazy"></button><figcaption>Setting up for Gate 4</figcaption></figure>
+        <figure><button class="shot" data-full="assets/img/bhatia_sir.jpg" data-cap="Supervisor station, night run."><img src="assets/img/bhatia_sir.jpg" alt="A team member at a laptop, lit red." loading="lazy"></button><figcaption>Supervisor station, night run</figcaption></figure>
+        <figure><button class="shot" data-full="assets/img/ground_team_photo.jpg" data-cap="The team, two rovers and two drones."><img src="assets/img/ground_team_photo.jpg" alt="The team sitting on rubble with their robots in front." loading="lazy"></button><figcaption>The team, two rovers and two drones</figcaption></figure>
+        </div>
+        <div class="reel-nav">
+          <button type="button" class="icon-btn" data-reel="-1" aria-label="Previous photos"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="icon-btn" data-reel="1" aria-label="More photos"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
     </section>
-  </main>
-
-  <main class="content">
-
-    <!-- EDUCATION -->
-    <section id="education">
-      <h2>Education</h2>
-      <ul class="cv-list">
-        <li><span class="when">Aug 2023 &ndash; May 2027</span><span class="role"><strong>B.Tech, Mechanical Engineering</strong> (Automotive Engineering specialization)<br /><span class="sub">Delhi Technological University, CGPA 9.42</span></span></li>
-      </ul>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact">
-      <h2>Contact</h2>
-      <p>Email is the fastest way to reach me, at
-        <a href="mailto:chandna.nishant@gmail.com">chandna.nishant@gmail.com</a>.
-        Always glad to talk robotics.</p>
-    </section>
-
-  </main>
-
-  <!-- ============================== FOOTER ============================== -->
-  <footer class="site-footer">
-    <div class="social">
-      <a href="https://github.com/NishantChandna1403" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-      <a href="https://www.linkedin.com/in/nishant-chandna-482881280/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-      <a href="https://x.com/nishantchandna_" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
-      <a href="mailto:chandna.nishant@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
-      <a href="https://scholar.google.com/citations?user=DFsD60gAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar"><i class="fa-solid fa-graduation-cap"></i></a>
     </div>
-    <p class="copyright">&copy; <span id="year">2026</span> Nishant Chandna</p>
-  </footer>
 
-  <!-- Cloudflare Web Analytics: cookieless, gives country-level visitors and
-       referrers for the served site (GitHub Pages provides none of that).
-       INACTIVE until the token below is filled in. Get it from
-       dash.cloudflare.com > Analytics & Logs > Web Analytics > Add a site
-       (enter 1403brews.github.io), then replace PASTE_TOKEN_HERE and
-       uncomment the script. Left commented so the page does not ship a
-       request that silently reports nowhere.
-  <script defer src="https://static.cloudflareinsights.com/beacon.min.js"
-          data-cf-beacon='{"token": "PASTE_TOKEN_HERE"}'></script>
-  -->
+  </main>
+</div>
 
-  <!-- Lightbox -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Media viewer" hidden>
-    <button class="lightbox-close" aria-label="Close">&times;</button>
-    <img src="" alt="" hidden />
-    <video src="" controls playsinline hidden></video>
-  </div>
+<dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+  <button class="lb-close" id="lbClose" aria-label="Close photo">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+  </button>
+  <img id="lbImg" alt="">
+  <p id="lbCap"></p>
+</dialog>
 
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    // mobile nav toggle
-    var toggle = document.querySelector('.nav-toggle');
-    var links = document.querySelector('.nav-links');
-    toggle.addEventListener('click', function () {
-      var open = links.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', open);
-    });
-    links.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') { links.classList.remove('open'); toggle.setAttribute('aria-expanded', false); }
-    });
-
-    // Play a project video while it is on screen, pause it when it is not.
-    // Hover would strand touch users on a black frame, since phones have no
-    // hover; visibility is the condition that works on every device. Muted +
-    // playsinline so autoplay policies allow it, and a browser that refuses
-    // play() still shows the poster frame rather than an error.
-    var vids = document.querySelectorAll('.card-media video');
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          var v = e.target;
-          if (e.isIntersecting) { v.play().catch(function () {}); }
-          else { v.pause(); }
-        });
-      }, { threshold: 0.35 });
-      vids.forEach(function (v) { io.observe(v); });
-    } else {
-      vids.forEach(function (v) { v.play().catch(function () {}); });
-    }
-
-    // Someone who asked for less motion should not be handed five looping
-    // videos; give them the first frame and a control to start it themselves.
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      vids.forEach(function (v) { v.pause(); v.controls = true; });
-    }
-
-    // One viewer for both kinds of media. Award photos open full size; a
-    // project card opens its video large, with controls, played from the start.
-    var lb = document.getElementById('lightbox');
-    var lbImg = lb.querySelector('img');
-    var lbVid = lb.querySelector('video');
-
-    function openImage(src, alt) {
-      lbVid.pause(); lbVid.removeAttribute('src'); lbVid.hidden = true;
-      lbImg.src = src; lbImg.alt = alt || ''; lbImg.hidden = false;
-      show();
-    }
-    function openVideo(src, label) {
-      lbImg.hidden = true; lbImg.removeAttribute('src');
-      lbVid.src = src; lbVid.setAttribute('aria-label', label || '');
-      lbVid.hidden = false; lbVid.currentTime = 0;
-      show();
-      lbVid.play().catch(function () {});
-    }
-    function show() { lb.hidden = false; document.body.style.overflow = 'hidden'; }
-    function closeLightbox() {
-      lb.hidden = true;
-      lbImg.hidden = true; lbImg.removeAttribute('src');
-      lbVid.pause(); lbVid.hidden = true; lbVid.removeAttribute('src');
-      document.body.style.overflow = '';
-    }
-
-    document.querySelectorAll('.award-media img').forEach(function (img) {
-      img.addEventListener('click', function (e) { e.preventDefault(); openImage(img.src, img.alt); });
-    });
-
-    document.querySelectorAll('.card').forEach(function (card) {
-      var v = card.querySelector('.card-media video');
-      var i = card.querySelector('.card-media img');
-      if (!v && !i) return;
-      card.classList.add('is-clickable');
-      card.addEventListener('click', function (e) {
-        if (e.target.closest('a')) return;
-        if (v) { openVideo(v.getAttribute('src'), v.getAttribute('aria-label')); }
-        else { openImage(i.src, i.alt); }
-      });
-    });
-
-    // A click on the video itself should reach its controls, not close the viewer.
-    lb.addEventListener('click', function (e) { if (e.target !== lbVid) closeLightbox(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) closeLightbox(); });
-  </script>
+<script src="script.js"></script>
 </body>
 </html>
