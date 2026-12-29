@@ -197,6 +197,15 @@ section > p { max-width: 66ch; margin: 0 0 12px; }
 .feature-text h3 { font-family: var(--serif); font-size: 24px; font-weight: 500; margin-bottom: 8px; }
 .feature-text p { margin: 0 0 10px; font-size: 15px; }
 code { font: 0.9em ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--callout); padding: 1px 5px; border-radius: 4px; }
+.feature.wide { display: block; }
+.feature.wide .feature-text { max-width: 620px; }
+.feature-text .links { display: flex; gap: 18px; }
+.plate { display: block; width: 100%; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: zoom-in; }
+.plate img { display: block; width: 100%; height: auto; }
+.plate-fig { margin: 16px 0 0; }
+.plate-fig figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
+.plate-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.plate-pair .plate img { height: 150px; object-fit: contain; }
 .facts { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 16px 0 0; }
 .facts dt { font-size: 12.5px; color: var(--muted); }
 .facts dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }

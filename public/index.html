@@ -167,6 +167,23 @@
         </div>
       </article>
 
+      <article class="feature wide" id="plann3r">
+        <div class="feature-text">
+          <h3>Plann3r</h3>
+          <p>A model that tells a robot how far every pixel in view really is from its goal. Given a few images and a goal pixel, Plann3r predicts the distance along a walkable path, so a wall between the robot and the goal reads as far even when it is close in a straight line.</p>
+          <p>It is fine-tuned from VGGT and drives VGGT-Nav, a navigation pipeline that maps and plans offline, then localizes and plans in a single pass while the robot moves. It outperforms earlier methods on both planning and navigation, and transfers from simulation to a real robot. Joint work at RRC, IIIT Hyderabad, accepted at CoRL 2026.</p>
+          <p class="links"><a href="https://arxiv.org/abs/2612.24826">Paper on arXiv</a> <a href="https://plann3r.github.io/">Project page</a></p>
+        </div>
+        <figure class="plate-fig">
+          <button class="plate" data-full="assets/media/plann3r-costmaps.jpg" data-cap="Plann3r costmaps against ground truth, straight-line distance and ObjectReact. Figure from the Plann3r paper."><img src="assets/media/plann3r-costmaps.jpg" alt="Open figure: one camera view with five cost maps side by side" loading="lazy" width="1600" height="266"></button>
+          <figcaption>The goal is outside the room. Plann3r, like the ground truth, marks the wall as far from the goal (red). Straight-line distance marks the same wall as close (blue).</figcaption>
+        </figure>
+        <div class="plate-pair">
+          <button class="plate" data-full="assets/media/plann3r-architecture.jpg" data-cap="Plann3r architecture: a pre-trained VGGT fine-tuned to predict a dense costmap. Figure from the Plann3r paper."><img src="assets/media/plann3r-architecture.jpg" alt="Open figure: Plann3r architecture diagram" loading="lazy"></button>
+          <button class="plate" data-full="assets/media/plann3r-navigation.jpg" data-cap="VGGT-Nav at two moments of one run: submap costs, query costs, waypoints and the top-down path. Figure from the Plann3r paper."><img src="assets/media/plann3r-navigation.jpg" alt="Open figure: navigation run with costmaps and a top-down map" loading="lazy"></button>
+        </div>
+      </article>
+
       <ul class="rows">
         <li>
           <img src="assets/media/real2sim-poster.jpg" alt="" loading="lazy">
@@ -174,14 +191,6 @@
             <h3>LiV</h3>
             <p>Turns a handheld LiDAR and phone capture into a photorealistic, metric-scale simulation scene for robot training.</p>
             <p class="meta">Gaussian Splatting, FAST-LIO2, Isaac Sim</p>
-          </div>
-        </li>
-        <li>
-          <img src="assets/media/faireval-poster.jpg" alt="" loading="lazy">
-          <div>
-            <h3>FairEval</h3>
-            <p>Makes real-robot policy checkpoints comparable by replaying identical layouts. Used to test a fine-tuned VLA across 161 episodes and 129k frames.</p>
-            <p class="meta">LeRobot, PyTorch, SO-101</p>
           </div>
         </li>
         <li>
@@ -228,6 +237,7 @@
           <span class="tag green">CoRL 2026</span>
         </summary>
         <div class="t-body">
+          <p><a href="https://arxiv.org/abs/2612.24826">arXiv 2612.24826</a></p>
           <p>Plann3r predicts a per-pixel geodesic cost map from a query image to a subgoal pixel. It drives VGGT-Nav, a single-camera navigation pipeline: offline, costs are propagated back from the goal through overlapping submaps; online, the query is localized through cross-frame attention with no explicit feature matching.</p>
           <p>Because the costs are geodesic rather than straight-line, the robot reasons about walls and doorways. It reaches goals that were seen but never visited, takes shortcuts the demonstration did not, and outperforms image-level (GNM, PixNav) and object-level (RoboHop, ObjectReact) methods in HM3D.</p>
         </div>
